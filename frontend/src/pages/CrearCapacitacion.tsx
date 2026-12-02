@@ -10,6 +10,7 @@ const STORAGE_KEY = "crearCapacitacion_formData";
 const STORAGE_KEY_MODULOS = "crearCapacitacion_modulos";
 
 interface Respuesta {
+  id?: number;
   valor: string;
   es_correcto: number;
   url_imagen?: string; // URL (uploadado al servidor)
@@ -112,6 +113,8 @@ export default function CrearCapacitacion(): React.ReactElement {
           url_multimedia: normalizeDataUrl(preg.url_multimedia),
           preview: preg.preview ? normalizeDataUrl(preg.preview) : undefined,
           respuestas: (preg.respuestas || []).map((resp: any) => ({
+            // Conservar el id: sin él el backend recrea la respuesta y borra las respuestas registradas por colaboradores
+            ...(resp.id ? { id: resp.id } : {}),
             valor: resp.valor || "",
             file: null,
             url_imagen: normalizeDataUrl(resp.url_imagen),
